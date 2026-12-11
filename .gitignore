@@ -1,2 +1,24 @@
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local media ingest (not for GitHub)
+_media_in/
+
+# Python
 __pycache__/
 *.pyc
+
+# Build script intermediates
+cad/scripts/brep_src/
+cad/scripts/out/brep/
+cad/scripts/out/mesh/
+cad/scripts/out/renders/
+cad/scripts/parts2_*.brep
+cad/scripts/*.png

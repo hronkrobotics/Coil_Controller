@@ -1,28 +1,94 @@
-# Coil Controller build scripts
+# Coil Controller
 
-These scripts generated everything in `../Coil_Controller` (STEP files, plate drawing, diagrams, renders) from your `COIL_CONTROL_SYSTEM.step`. You don't need them to build the box; they're here so the CAD and images can be regenerated after a change.
+A bench controller for driving electromagnetic coils: a Raspberry Pi 5 and a Teensy 4.1 run eight dual-channel 10 A H-bridges, read four Hall-effect sensors, and report to a LabVIEW PC.
 
-## Run order
+![Coil Controller with the thermoformed grill installed](docs.md/images/hero.jpg)
 
-Put `COIL_CONTROL_SYSTEM.step` in this folder (or set the `COIL_STEP` environment variable to its path), then run from this folder:
+Everything sits on one **350 × 250 × 5 mm aluminium plate**. A **Teensy 4.1** on a PTSolns Proto-Full board drives **8 × Cytron MDD10A** (16 channels), stacked on hex standoffs between two printed end brackets. A **Raspberry Pi 5** links the Teensy, four cameras and two fans to the user's PC. Four GX16-8P sockets and a banana pair sit on a printed **GX16 panel bracket**, and two **thermoformed PETG grill tiles** cover the whole plate on 70 mm standoffs, formed with the same mold method as the [CNC Controller](https://github.com/hronkrobotics/CNC_Controller) fan grills.
 
-| Step | Script | Makes |
-| --- | --- | --- |
-| 1 | `dump_step.py` | `brep_src/top1-4.brep`: Raspberry Pi, MDD10A rack, Proto-Full, plate + GX16 bracket |
-| 2 | `grill2.py` | Grill tile, mesh and mold geometry (parametric; edit the constants at the top) |
-| 3 | `build2.py` | `parts2_*.brep` (tile, mesh, tray and clamp halves) and fit checks in the forming position |
-| 4 | `coil_build.py` | Standoffs, bracket pillar, plate holes, panel connectors; interference checks; `out/brep/`, `out/build_report.json` |
-| 5 | `export_step.py` | `out/cad/Hardware.step`, `Electronics.step`, `Grill_Parts.step` |
-| 6 | `plate_drawing.py` | `out/cad/Base_Plate_Drawing.pdf`, `Base_Plate.dxf`, `out/images/plate-holes.png` |
-| 7 | `wiring_diagram.py` | `out/images/diagram-system.png` |
-| 8 | `thermo_fig.py` | `out/images/diagram-thermoform.png` (uses `cnc_render.py`) |
-| 9 | `export_meshes.py` | `out/mesh/*.npz` for the renders, including the grill lattice |
-| 10 | `render_blender.py hero 01-plate 02-boards 03-driver-stack 04-panel 05-grill-exploded 06-installed-rear` | `out/renders/*.png` (Cycles; `--samples N`, `--scale S`) |
+|           |                                                                                              |
+| --------- | -------------------------------------------------------------------------------------------- |
+| Base      | 350 × 250 × 5 mm aluminium plate, R8 corners, 27 drilled holes                               |
+| Control   | Teensy 4.1 on a PTSolns Proto-Full v2.1, 8 driver headers (2 × PWM + 2 × DIR each)           |
+| Drive     | 8 × Cytron **MDD10A**, 2 × 10 A each, stacked on M3 × 18 standoffs                           |
+| Sensing   | 4 × I²C Hall sensors through a 3.3 V to 5 V level shifter (Teensy pins 18 / 19)              |
+| Host link | Raspberry Pi 5 (Linux) to the user's PC (LabVIEW); 4 cameras and 2 fans on the Pi            |
+| Panel     | Printed GX16 bracket: 4 × GX16-8P and a banana + / − pair                                    |
+| Cover     | 2 thermoformed PETG grill tiles on 7 × M3 × 70 standoffs and one heat-set insert              |
 
-`preview.py` makes quick VTK previews of `out/brep/`.
+**Build this:** [instructions](instructions.md) · **Wiring & mechanics:** [hardware](docs.md/hardware.md) · **Software:** [under development](docs.md/software.md) · **CAD:** [cad/](cad/)
 
-## Dependencies
+![System architecture and wiring](docs.md/images/diagram-system.png)
 
-Python with `cadquery` (OCP), `numpy`, `vtk`, `matplotlib`, `ezdxf`, `pillow`, `trimesh`, and Blender's `bpy` module for step 10 (`pip install bpy` needs the Python version that bpy release is built for). The diagrams use the Inter font if it is installed.
+The diagram is redrawn from the design sketch. The link types between the PC, the Pi and the Teensy, and the pin-out of the GX16 panel connectors, are not fixed yet; see [hardware](docs.md/hardware.md).
 
-`out/build_report.json` and `out/cad/plate_holes.json` are the last run's hole positions, clearances and standoff counts.
+---
+
+## Hex standoffs and fasteners
+
+Every standoff in the CAD, by where it goes. Positions are in the [plate drawing](cad/Base_Plate_Drawing.pdf).
+
+| Where                         | Standoff                                   | Qty | Fasteners                                                                  |
+| ----------------------------- | ------------------------------------------ | --- | -------------------------------------------------------------------------- |
+| Grill tiles to the plate      | M3 × 70 hex, F-F (or 40 F-F + 30 M-F)      | 7   | M3 × 10 up through the plate, M3 × 8 down through the grill frame          |
+| Grill tile on the GX16 bracket | none: M3 heat-set insert in the bracket pillar (Ø3.5 hole) | 1 | M3 × 8 down through the grill frame |
+| MDD10A stack, board to board  | M3 × 18 hex: 4 F-F + 32 M-F                | 36  | 8 × M3 × 8 through the end-bracket walls                                   |
+| Proto-Full board              | M3 × 5 hex, M-F (male end up)              | 4   | 4 × M3 × 8 up through the plate, 4 × M3 nut on top of the board            |
+| Raspberry Pi 5                | M2.5 × 5 hex, M-F (male end up)            | 4   | 4 × M2.5 × 8 up through the plate, 4 × M2.5 nut on top of the board        |
+
+Other hardware on the plate:
+
+| Part                                                       | Qty | Notes                                                              |
+| ---------------------------------------------------------- | --- | ------------------------------------------------------------------ |
+| M3 heat-set insert, Ø3.5 hole                              | 5   | GX16 bracket: 3 in the flange, 2 in the corner pillar (top, foot)  |
+| M3 × 8, under the plate into the bracket flange inserts    | 3   | Holes B1 to B3                                                     |
+| M3 × 10, under the plate into the pillar foot insert       | 1   | Hole B4                                                            |
+| M3 × 12 + nut, MDD10A end brackets to the plate            | 8   | Holes C1 to C8                                                     |
+| Stick-on rubber feet, 4 mm or taller                       | 4   | Screw heads sit under the plate                                    |
+
+## Parts
+
+| Part                                              | Qty | Notes                                                       |
+| ------------------------------------------------- | --- | ----------------------------------------------------------- |
+| Aluminium plate, 350 × 250 × 5 mm                 | 1   | Drill from [`Base_Plate_Drawing.pdf`](cad/Base_Plate_Drawing.pdf) or cut from [`Base_Plate.dxf`](cad/Base_Plate.dxf) |
+| Raspberry Pi 5                                    | 1   | Linux host for the cameras, fans and PC link                |
+| Teensy 4.1                                        | 1   | Driver PWM / DIR and the I²C bus                            |
+| PTSolns Proto-Full v2.1                           | 1   | Carries the Teensy, level shifter and the 8 driver headers  |
+| Cytron MDD10A dual 10 A motor driver              | 8   | One per driver header                                       |
+| 3.3 V to 5 V level shifter (2 channels or more)   | 1   | SDA / SCL between the Teensy and the 5 V I²C bus            |
+| I²C Hall-effect sensor                            | 4   | SCL, SDA, VCC, GND, INT                                     |
+| Camera                                            | 4   | On the Pi                                                   |
+| Fan                                               | 2   | On the Pi                                                   |
+| GX16-8P panel socket                              | 4   | In the GX16 bracket                                         |
+| Banana jack, red and black                        | 2   | In the GX16 bracket                                         |
+
+### PETG prints
+
+| Part                                   | Qty | Notes                                                                         |
+| -------------------------------------- | --- | ----------------------------------------------------------------------------- |
+| GX16 panel bracket                     | 1   | Includes the corner pillar for the grill insert ([`Hardware.step`](cad/Hardware.step)) |
+| MDD10A end bracket                     | 2   | A and B, one at each end of the stack                                         |
+| Grill tile (frame + mesh, printed flat) | 2   | Then thermoformed ([`Grill_Parts.step`](cad/Grill_Parts.step))               |
+| Thermoform mold: tray and clamp        | 1 set | Each printed in two halves joined at y = 125 with Ø2.6 dowels              |
+
+---
+
+## Safety
+
+Each MDD10A channel can switch 10 A into a coil, and a coil is an inductive load. Switch off the supply before you plug or unplug a coil, fuse the supply that feeds the banana jacks, and keep the grill on while the box is powered.
+
+---
+
+## Credits
+
+- **[Uncle Jessy](https://www.youtube.com/@UncleJessy)**: [heat-gun mesh thermoforming](https://www.youtube.com/watch?v=TsG89NgZJO8) tutorial, used for the grill tiles as on the CNC Controller
+
+This project was made possible by collaboration and support from the **University of Waterloo SMART LAB**. Credit to **Professor Hamed Shahsavan**.
+
+Design and prototype: **Haroon Khalid**.
+
+---
+
+## License
+
+[MIT](LICENSE)
