@@ -1,0 +1,272 @@
+[
+ {
+  "id": "A1",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 8.0,
+  "y": 8.0,
+  "group": "A",
+  "col": "#c8901e",
+  "what": "grill standoff"
+ },
+ {
+  "id": "A2",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 8.0,
+  "y": 242.0,
+  "group": "A",
+  "col": "#c8901e",
+  "what": "grill standoff"
+ },
+ {
+  "id": "A3",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 166.75,
+  "y": 8.0,
+  "group": "A",
+  "col": "#c8901e",
+  "what": "grill standoff"
+ },
+ {
+  "id": "A4",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 166.75,
+  "y": 242.0,
+  "group": "A",
+  "col": "#c8901e",
+  "what": "grill standoff"
+ },
+ {
+  "id": "A5",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 183.25,
+  "y": 8.0,
+  "group": "A",
+  "col": "#c8901e",
+  "what": "grill standoff"
+ },
+ {
+  "id": "A6",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 183.25,
+  "y": 242.0,
+  "group": "A",
+  "col": "#c8901e",
+  "what": "grill standoff"
+ },
+ {
+  "id": "A7",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 342.0,
+  "y": 8.0,
+  "group": "A",
+  "col": "#c8901e",
+  "what": "grill standoff"
+ },
+ {
+  "id": "B1",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 327.5,
+  "y": 85.0,
+  "group": "B",
+  "col": "#2f6fb0",
+  "what": "GX16 bracket flange"
+ },
+ {
+  "id": "B2",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 327.5,
+  "y": 245.0,
+  "group": "B",
+  "col": "#2f6fb0",
+  "what": "GX16 bracket flange"
+ },
+ {
+  "id": "B3",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 342.5,
+  "y": 85.0,
+  "group": "B",
+  "col": "#2f6fb0",
+  "what": "GX16 bracket flange"
+ },
+ {
+  "id": "B4",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 342.0,
+  "y": 242.0,
+  "group": "B",
+  "col": "#2f6fb0",
+  "what": "GX16 bracket pillar"
+ },
+ {
+  "id": "C1",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 137.0,
+  "y": 17.0,
+  "group": "C",
+  "col": "#b0302f",
+  "what": "rack end bracket"
+ },
+ {
+  "id": "C2",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 137.0,
+  "y": 27.0,
+  "group": "C",
+  "col": "#b0302f",
+  "what": "rack end bracket"
+ },
+ {
+  "id": "C3",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 137.0,
+  "y": 223.0,
+  "group": "C",
+  "col": "#b0302f",
+  "what": "rack end bracket"
+ },
+ {
+  "id": "C4",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 137.0,
+  "y": 233.0,
+  "group": "C",
+  "col": "#b0302f",
+  "what": "rack end bracket"
+ },
+ {
+  "id": "C5",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 213.0,
+  "y": 17.0,
+  "group": "C",
+  "col": "#b0302f",
+  "what": "rack end bracket"
+ },
+ {
+  "id": "C6",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 213.0,
+  "y": 27.0,
+  "group": "C",
+  "col": "#b0302f",
+  "what": "rack end bracket"
+ },
+ {
+  "id": "C7",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 213.0,
+  "y": 223.0,
+  "group": "C",
+  "col": "#b0302f",
+  "what": "rack end bracket"
+ },
+ {
+  "id": "C8",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 213.0,
+  "y": 233.0,
+  "group": "C",
+  "col": "#b0302f",
+  "what": "rack end bracket"
+ },
+ {
+  "id": "D1",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 33.43,
+  "y": 32.58,
+  "group": "D",
+  "col": "#3a3a3a",
+  "what": "Proto-Full standoff"
+ },
+ {
+  "id": "D2",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 33.43,
+  "y": 218.0,
+  "group": "D",
+  "col": "#3a3a3a",
+  "what": "Proto-Full standoff"
+ },
+ {
+  "id": "D3",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 76.61,
+  "y": 32.58,
+  "group": "D",
+  "col": "#3a3a3a",
+  "what": "Proto-Full standoff"
+ },
+ {
+  "id": "D4",
+  "thread": "M3",
+  "d": 3.4,
+  "x": 76.61,
+  "y": 218.0,
+  "group": "D",
+  "col": "#3a3a3a",
+  "what": "Proto-Full standoff"
+ },
+ {
+  "id": "E1",
+  "thread": "M2.5",
+  "d": 3.1,
+  "x": 264.0,
+  "y": 23.42,
+  "group": "E",
+  "col": "#2c8a4a",
+  "what": "Raspberry Pi standoff"
+ },
+ {
+  "id": "E2",
+  "thread": "M2.5",
+  "d": 3.1,
+  "x": 264.0,
+  "y": 72.42,
+  "group": "E",
+  "col": "#2c8a4a",
+  "what": "Raspberry Pi standoff"
+ },
+ {
+  "id": "E3",
+  "thread": "M2.5",
+  "d": 3.1,
+  "x": 322.0,
+  "y": 23.42,
+  "group": "E",
+  "col": "#2c8a4a",
+  "what": "Raspberry Pi standoff"
+ },
+ {
+  "id": "E4",
+  "thread": "M2.5",
+  "d": 3.1,
+  "x": 322.0,
+  "y": 72.42,
+  "group": "E",
+  "col": "#2c8a4a",
+  "what": "Raspberry Pi standoff"
+ }
+]
